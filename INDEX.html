@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>KECH A NOVA | Premium Car Rental</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background: #fffbf7;
+      color: #1a1a2a;
+      line-height: 1.5;
+    }
+
+    /* orange & white theme */
+    :root {
+      --orange: #f25c2e;
+      --orange-deep: #dd4a1c;
+      --orange-light: #ffede5;
+      --white: #ffffff;
+      --gray-light: #faf5ef;
+      --shadow: 0 20px 35px -12px rgba(0, 0, 0, 0.08);
+      --radius: 2rem;
+    }
+
+    .container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 1.5rem;
+    }
+
+    /* header */
+    .navbar {
+      background: var(--white);
+      padding: 1rem 0;
+      border-bottom: 2px solid var(--orange-light);
+      box-shadow: 0 2px 8px rgba(0,0,0,0.02);
+    }
+
+    .navbar .container {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 0.8rem;
+    }
+
+    .logo h1 {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, var(--orange) 0%, #b33a12 100%);
+      background-clip: text;
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .logo span {
+      font-size: 0.7rem;
+      font-weight: 600;
+      background: var(--orange-light);
+      padding: 0.2rem 0.8rem;
+      border-radius: 40px;
+      color: var(--orange-deep);
+      margin-left: 0.5rem;
+    }
+
+    .tagline {
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: #5a5a6e;
+    }
+
+    /* hero image section */
+    .hero {
+      margin: 2rem 0 1rem;
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-img {
+      width: 100%;
+      height: 380px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .hero-img:hover {
+      transform: scale(1.01);
+    }
+
+    .hero-text {
+      text-align: center;
+      margin: 2rem 0 1rem;
+    }
+
+    .hero-text h2 {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: #2c2c38;
+    }
+
+    .hero-text p {
+      font-size: 1.1rem;
+      color: #4e4e62;
+      max-width: 680px;
+      margin: 0.5rem auto 0;
+    }
+
+    .highlight {
+      color: var(--orange);
+    }
+
+    /* features grid */
+    .section-title {
+      font-size: 2rem;
+      font-weight: 700;
+      margin: 2.5rem 0 1rem;
+      border-left: 6px solid var(--orange);
+      padding-left: 1rem;
+    }
+
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 2rem;
+      margin: 2rem 0 3rem;
+    }
+
+    .feature-card {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 1.8rem 1.5rem;
+      text-align: center;
+      transition: all 0.2s ease;
+      border: 1px solid #ffe4d4;
+      box-shadow: 0 8px 18px rgba(0, 0, 0, 0.02);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--orange);
+      box-shadow: 0 20px 30px -12px rgba(242, 92, 46, 0.12);
+    }
+
+    .feature-icon {
+      font-size: 2.6rem;
+      color: var(--orange);
+      background: var(--orange-light);
+      width: 70px;
+      height: 70px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 60px;
+      margin-bottom: 1.2rem;
+    }
+
+    .feature-card h3 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      margin-bottom: 0.5rem;
+    }
+
+    .feature-card p {
+      color: #5f5f72;
+      font-size: 0.95rem;
+    }
+
+    /* additional image banner (second image) */
+    .image-banner {
+      margin: 2rem 0 2rem;
+      border-radius: 1.8rem;
+      overflow: hidden;
+      position: relative;
+    }
+
+    .banner-img {
+      width: 100%;
+      height: 280px;
+      object-fit: cover;
+      filter: brightness(0.92);
+      transition: 0.3s;
+    }
+
+    .banner-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(0deg, rgba(0,0,0,0.65), transparent);
+      padding: 1.2rem;
+      color: white;
+      font-weight: 600;
+      font-size: 1.2rem;
+      text-align: center;
+    }
+
+    /* cta section */
+    .cta {
+      background: var(--orange-light);
+      border-radius: 2rem;
+      padding: 2rem 2rem;
+      margin: 2rem 0 2.5rem;
+      text-align: center;
+    }
+
+    .cta h3 {
+      font-size: 1.7rem;
+      font-weight: 800;
+      color: #242432;
+    }
+
+    .cta .btn {
+      display: inline-block;
+      background: var(--orange);
+      color: white;
+      font-weight: 700;
+      padding: 0.8rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      margin-top: 1rem;
+      transition: 0.2s;
+      border: none;
+      font-size: 1rem;
+    }
+
+    .cta .btn:hover {
+      background: var(--orange-deep);
+      transform: scale(0.97);
+      box-shadow: 0 8px 18px rgba(242, 92, 46, 0.3);
+    }
+
+    /* footer */
+    .footer {
+      text-align: center;
+      padding: 1.8rem 0;
+      border-top: 1px solid #ffe2cf;
+      color: #7f6f62;
+      font-size: 0.85rem;
+      margin-top: 1rem;
+    }
+
+    @media (max-width: 700px) {
+      .hero-img {
+        height: 220px;
+      }
+      .hero-text h2 {
+        font-size: 1.6rem;
+      }
+      .section-title {
+        font-size: 1.7rem;
+      }
+      .feature-card h3 {
+        font-size: 1.3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header class="navbar">
+  <div class="container">
+    <div class="logo">
+      <h1>KECH A NOVA <span>rent a car</span></h1>
+    </div>
+    <div class="tagline">
+      <i class="fas fa-car" style="color: #f25c2e;"></i> liberté & confiance
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <!-- main image: modern car with marrakech vibe -->
+    <div class="hero">
+      <img class="hero-img" src="Design sans titre (1).jpg.png" alt="Luxury car rental KECH A NOVA" loading="eager">
+    </div>
+    <div class="hero-text">
+      <h2>Conduisez l’élégance <span class="highlight">au Maroc</span></h2>
+      <p>KECH A NOVA vous offre une expérience de location premium, sans tracas, avec des véhicules entretenus et une assistance réactive.</p>
+    </div>
+
+    <!-- Features section : advantages / services -->
+    <h2 class="section-title">✨ Nos engagements</h2>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-calendar-check"></i></div>
+        <h3>Réservation express</h3>
+        <p>En ligne ou par téléphone, confirmez votre voiture en moins de 2 minutes.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-gas-pump"></i></div>
+        <h3>Plein de confiance</h3>
+        <p>Véhicules livrés avec le plein, contrôlés et assurés. Zéro surprise.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-headset"></i></div>
+        <h3>Support 24/7</h3>
+        <p>Une équipe dédiée pour vous assister pendant toute la location.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon"><i class="fas fa-euro-sign"></i></div>
+        <h3>Tarifs transparents</h3>
+        <p>Prix clairs, sans frais cachés. Kilométrage illimité disponible.</p>
+      </div>
+    </div>
+
+    <!-- secondary image banner : fleet & road -->
+    <div class="image-banner">
+      <img class="banner-img" src="download (1).jpg.jfif" alt="SUV et confort - KECH A NOVA">
+      <div class="banner-caption"> Modèles Luxe_Your Dream Car Awaits</div>
+    </div>
+
+    <!-- key features in detail + additional list -->
+    <div style="display: flex; flex-wrap: wrap; gap: 2rem; justify-content: space-between; margin: 2rem 0 1rem;">
+      <div style="flex: 1; min-width: 230px;">
+        <h3 style="font-size: 1.4rem; border-left: 3px solid var(--orange); padding-left: 12px; margin-bottom: 1rem;"><i class="fas fa-check-circle" style="color: var(--orange);"></i> Pourquoi nous choisir ?</h3>
+        <ul style="list-style: none; padding-left: 0;">
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-car-side" style="color: var(--orange); width: 26px;"></i> Flotte récente & bien équipée</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-map-marked-alt" style="color: var(--orange); width: 26px;"></i> Livraison à l’aéroport de Marrakech</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-hand-holding-usd" style="color: var(--orange); width: 26px;"></i> Meilleur rapport qualité-prix</li>
+          <li style="margin-bottom: 0.8rem;"><i class="fas fa-shield-alt" style="color: var(--orange); width: 26px;"></i> Assurance tous risques incluse</li>
+        </ul>
+      </div>
+      <div style="flex: 1; min-width: 230px;">
+        <h3 style="font-size: 1.4rem; border-left: 3px solid var(--orange); padding-left: 12px; margin-bottom: 1rem;"><i class="fas fa-phone-alt"></i> Contact rapide</h3>
+        <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> <strong>WhatsApp:</strong> +212 614294705</p>
+        <p><i class="fas fa-phone"></i> <strong>Téléphone:</strong> +212 5 24 22 33 44</p>
+        <p><i class="fas fa-envelope"></i> <strong>Email:</strong> hello@mustphacars.com</p>
+        <p style="margin-top: 0.8rem;"><i class="fas fa-clock"></i> Ouvert 7j/7, 8h – 22h</p>
+      </div>
+    </div>
+
+    <!-- call to action / rent call -->
+    <div class="cta">
+      <h3><i class="fas fa-car"></i> Prêt à prendre la route ?</h3>
+      <p style="margin: 0.5rem 0;">Réservez votre voiture dès aujourd'hui et bénéficiez d’un accueil privilégié.</p>
+      <HR></HR>
+        <p><i class="fab fa-whatsapp" style="color: #25D366;"></i> <strong>WhatsApp:</strong> +212 614294705</p>
+    </div>
+  </div>
+</main>
+
+<footer class="footer">
+  <div class="container">
+    <p><i class="fas fa-copyright"></i> 2026 KECH A NOVA – Location de voitures à Marrakech. Tous droits réservés.</p>
+    <p style="margin-top: 0.4rem;">📍 Agence : Avenue Mohamed VI, Guéliz – Marrakech</p>
+  </div>
+</footer>
+
+<script>
+  // interactive button demo (simple alert for reservation)
+  const ctaBtn = document.getElementById('rentCtaBtn');
+  if (ctaBtn) {
+    ctaBtn.addEventListener('click', (e) => {
+      e.preventDefault();
+      alert("🚗 KECH A NOVA – Réservation rapide !\n\nNotre équipe vous contactera sous 30 minutes par WhatsApp ou téléphone pour finaliser votre location. Merci de votre intérêt !");
+    });
+  }
+
+  // optional: any additional hover effect / dynamic
+  console.log("KECH A NOVA – page features et images chargées");
+</script>
+
+</body>
+</html>
